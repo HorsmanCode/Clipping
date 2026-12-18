@@ -1,0 +1,13 @@
+# Keep account details and personal notes out of the repo
+*.docx
+*.doc
+*.pdf
+.env
+.env.*
+*password*
+*accounts*
+# Video files and tooling
+*.mp4
+*.mov
+.venv/
+__pycache__/
