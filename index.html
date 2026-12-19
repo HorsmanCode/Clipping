@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip coach</title>
-<meta name="claude:search" content="A clipping workspace for Vyro and Whop Content Rewards campaigns, on a black background with a sidebar on the left. The home screen shows a big earnings goal progress bar, a clip pipeline bar, stats and a do-next list; a clips table tracks every clip from planned to paid; each campaign has a seven-step guide from brief to submission.">
+<meta name="claude:search" content="A clipping workspace for Vyro and Whop Content Rewards campaigns, on a black background with a sidebar on the left. The home screen shows a big earnings goal progress bar, a clip pipeline bar, stats and a do-next list; a clips table tracks every clip from planned to paid; each campaign has a seven-step guide from brief to submission. A Clipper page cuts vertical 9:16 clips from a source video in the browser, with hook text and a scan for the loudest moments.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -146,6 +146,24 @@ td.num,th.num{text-align:right}
 .st.Posted{border-color:var(--red);color:var(--red)}
 .st.Submitted{background:var(--red);color:#000;border-color:var(--red)}
 .st.Paid{background:var(--yel);color:#000;border-color:var(--yel)}
+/* clipper */
+.clipper{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(18px,3vw,32px);align-items:start}
+@media(max-width:1000px){.clipper{grid-template-columns:1fr}}
+.clipper video{width:100%;max-height:360px;border-radius:12px;background:#000;margin-top:12px}
+input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--red)}
+.tset{display:flex;gap:8px}.tset input{flex:1}
+.cl-prev{position:sticky;top:20px}
+#cl-canvas{width:100%;max-width:340px;aspect-ratio:9/16;display:block;border-radius:16px;border:1px solid var(--line);background:#000}
+.cl-progress{margin-top:12px}
+.cl-progress .pbar{height:14px}
+.cl-item{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:10px;margin-bottom:8px}
+.cl-item video{width:90px;aspect-ratio:9/16;max-height:none;margin:0;border-radius:8px}
+.cl-item div{display:grid;gap:6px;justify-items:start}
+.cl-item b{word-break:break-all;font-size:14px}
+.cl-mom{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:8px}
+.cl-mom>span{flex:1 1 140px}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
 .notes p{margin:6px 0 0;font-size:14px;color:var(--mut)}
 @media(prefers-reduced-motion:no-preference){.pbar i,.mini i,.hrow .tr i{transition:width .4s}}
@@ -161,6 +179,7 @@ td.num,th.num{text-align:right}
       <a href="#home" id="n-home">Home</a>
       <a href="#clips" id="n-clips">Clips <b id="cnt-clips">0</b></a>
       <a href="#campaigns" id="n-campaigns">Campaigns <b id="cnt-camps">0</b></a>
+      <a href="#clipper" id="n-clipper">Clipper</a>
     </nav>
     <form id="new">
       <label for="link">Add a campaign</label>
@@ -184,6 +203,52 @@ td.num,th.num{text-align:right}
       <div id="clip-table"></div>
     </section>
     <section id="v-campaigns" hidden><div id="work" aria-live="polite"></div></section>
+    <section id="v-clipper" hidden>
+      <div class="head"><div><h2>Clipper</h2><p class="small" style="margin:8px 0 0;max-width:60ch">Cuts vertical 9:16 clips from your source video, with your hook on screen. It all happens on this computer: your video is never uploaded.</p></div></div>
+      <div class="clipper">
+        <div>
+          <div class="box">
+            <label for="cl-file">1. Source video</label>
+            <input type="file" id="cl-file" accept="video/*">
+            <video id="cl-src" controls playsinline hidden></video>
+            <p class="small" id="cl-info" style="margin:8px 0 0"></p>
+          </div>
+          <div class="box">
+            <h3 style="margin-bottom:6px">Find moments for me</h3>
+            <p class="small" style="margin:0 0 10px">Scans the audio for the loudest, most active stretches: laughs, shouting, fast talk. Works on videos up to 350 MB.</p>
+            <div class="row" style="margin:0"><label for="cl-len" style="margin:0">Clip length</label>
+              <select id="cl-len" style="width:auto"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select>
+              <button type="button" class="ghost" id="cl-find">Find moments</button></div>
+            <div id="cl-moments" class="small" style="margin-top:6px"></div>
+          </div>
+          <div class="box">
+            <h3 style="margin-bottom:10px">2. The clip</h3>
+            <div class="grid">
+              <div class="full"><label for="cl-pick">Clip from a campaign</label><select id="cl-pick"></select></div>
+              <div><label for="cl-start">Starts at</label><div class="tset"><input type="text" id="cl-start" placeholder="12:05"><button type="button" class="sm ghost" id="cl-setstart" title="Use the video's current time">Now</button></div></div>
+              <div><label for="cl-end">Ends at</label><div class="tset"><input type="text" id="cl-end" placeholder="12:48"><button type="button" class="sm ghost" id="cl-setend" title="Use the video's current time">Now</button></div></div>
+              <div class="full"><label for="cl-name">File name</label><input type="text" id="cl-name" placeholder="podcast-big-claim"></div>
+              <div class="full"><label for="cl-hook">Hook text (top of screen)</label><input type="text" id="cl-hook" placeholder="He did NOT expect that"></div>
+              <div><label for="cl-hooksecs">Show hook for (seconds)</label><input type="number" id="cl-hooksecs" min="0" step="0.5" value="3"></div>
+              <div><label for="cl-bottom">Bottom text (stays on)</label><input type="text" id="cl-bottom" placeholder="@creator · full video in bio"></div>
+            </div>
+            <label>Layout</label>
+            <div class="pl"><label><input type="radio" name="cl-layout" id="cl-fit" checked>Fit with blurred background</label><label><input type="radio" name="cl-layout" id="cl-fill">Fill the screen (crop sides)</label></div>
+            <div id="cl-zoom-row" style="margin-top:12px"><label for="cl-zoom">Zoom</label><input type="range" id="cl-zoom" min="100" max="200" value="100"></div>
+            <div id="cl-pos-row" style="margin-top:12px" hidden><label for="cl-pos">Crop position (left to right)</label><input type="range" id="cl-pos" min="0" max="100" value="50"></div>
+          </div>
+        </div>
+        <div class="cl-prev">
+          <canvas id="cl-canvas" width="1080" height="1920" aria-label="Clip preview"></canvas>
+          <div class="row"><button type="button" class="red" id="cl-make">Make clip</button><button type="button" class="ghost" id="cl-batch">Make all campaign clips</button><button type="button" class="ghost" id="cl-stop" hidden>Stop</button></div>
+          <div class="err" id="cl-err"></div>
+          <div class="cl-progress" id="cl-progress" hidden><div class="pbar"><i class="est" id="cl-bar" style="width:0"></i></div><p class="small" id="cl-status" style="margin:6px 0 0"></p></div>
+          <p class="small">Clips record in real time, so a 30-second clip takes about 30 seconds. Keep this window open and on screen while it works.</p>
+          <h3 style="margin:18px 0 10px">Finished clips</h3>
+          <div id="cl-out"></div>
+        </div>
+      </div>
+    </section>
 
     <div class="notes">
       <div><h3>Never type passwords here</h3><p>Clip coach never asks for your passwords. Log in to Vyro, Whop, TikTok, Instagram and YouTube yourself, in their own apps.</p></div>
@@ -396,6 +461,7 @@ function stepBody(c,s){
    <button data-act="addclip">Add a clip</button>`;
   if(s.k==='edit')return `
    <div class="tip"><b>Quick CapCut recipe</b><ul><li>New project → import the source → set the ratio to 9:16.</li><li>Trim to each clip's start and end.</li><li>Text → Auto captions. Make them big, centred and high-contrast.</li><li>Put the hook as text on screen for the first 2 seconds.</li><li>Export at 1080p, 30 fps or more.</li></ul></div>
+   <div class="box"><b>Let the Clipper cut them for you.</b> <span class="small">Open your source video in the Clipper and it makes every clip below as a vertical video with its hook on screen.</span><div class="row"><a class="btn red" href="#clipper">Open the Clipper</a></div></div>
    ${c.clips.length?c.clips.map(x=>`<div class="box"><b>${esc(x.title||'Untitled clip')}</b> <span class="small">${esc(x.start||'?')}–${esc(x.end||'?')}${x.hook?' · hook: '+esc(x.hook):''}</span>
     <div class="pl" style="margin-top:10px"><label><input type="checkbox" id="c-${x.id}-edited" data-clip="${x.id}" data-cf="edited"${x.edited?' checked':''}>Edited and exported</label></div></div>`).join(''):noClips}`;
   if(s.k==='caption')return c.clips.length?`<div class="row ai-only" style="margin:0 0 14px"><button class="ghost" data-act="capall">Write all missing captions</button></div><div class="err" id="e-capall"></div>`+c.clips.map(x=>`<div class="box"><label for="c-${x.id}-cap">${esc(x.title||'Untitled clip')}</label>
@@ -433,11 +499,11 @@ function live(c){const st=$('#stepper');if(st)st.innerHTML=stepper(c);const sx=$
 
 /* ---------- routing ---------- */
 function route(){
-  const h=location.hash.slice(1);view=['campaigns','clips'].includes(h)?h:'home';
-  for(const v of ['home','clips','campaigns']){$('#v-'+v).hidden=v!==view;$('#n-'+v).classList.toggle('on',v===view);$('#n-'+v).toggleAttribute('aria-current',v===view)}
+  const h=location.hash.slice(1);view=['campaigns','clips','clipper'].includes(h)?h:'home';
+  for(const v of ['home','clips','campaigns','clipper']){$('#v-'+v).hidden=v!==view;$('#n-'+v).classList.toggle('on',v===view);$('#n-'+v).toggleAttribute('aria-current',v===view)}
   renderView();
 }
-function renderView(){renderSide();if(view==='home')renderHome();else if(view==='clips')renderClips();else renderWork()}
+function renderView(){renderSide();if(view==='home')renderHome();else if(view==='clips')renderClips();else if(view==='clipper'){window.ClipperView&&window.ClipperView.render()}else renderWork()}
 function openCamp(id,step){const c=state.campaigns[id];if(!c)return;state.cur=id;armedDel=false;if(step!=null&&step!==''&&!isNaN(step)){c.step=+step;save(c)}writeLS();if(location.hash!=='#campaigns')location.hash='campaigns';else route();scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -606,10 +672,16 @@ function start(d){
   state.cur=state.campaigns[c0]?c0:null;
   route();connect();
 }
+window.ClipCoach={
+  camps,title,current:cur,get:id=>state.campaigns[id],save,
+  refresh:()=>{renderSide()},
+  addClip(cid,f){const c=state.campaigns[cid];if(!c)return;c.clips.push({id:newId(),title:f.title||'',start:f.start||'',end:f.end||'',hook:f.hook||'',caption:'',posts:{},edited:false,submitted:false,paid:false,views:'',viewsAt:0});save(c);renderSide()}
+};
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({campaigns:state.campaigns,cur:state.cur,goal:state.goal}));
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 }
 </script>
+<script src="clipper.js"></script>
 </body>
 </html>

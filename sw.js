@@ -1,6 +1,6 @@
 // Clip coach offline support: shows the last saved copy of the app when there's no internet.
-const CACHE = 'clipcoach-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const CACHE = 'clipcoach-v2';
+const FILES = ['./', './index.html', './clipper.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
