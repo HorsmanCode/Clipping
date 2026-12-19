@@ -1,24 +1,32 @@
 # Clip coach
 
-A one-page website that walks you through a clipping campaign on Vyro, Whop Content Rewards or Clipping.io, from the brief to a tracked payout.
+A clipping workspace for Vyro, Whop Content Rewards and Clipping.io campaigns, from the brief to a tracked payout. Black theme, sidebar on the left, and it installs as an app.
 
-Paste a campaign link and it guides you through 7 steps, each with a checklist:
+## What's in it
 
-1. **Read the brief** – paste the campaign rules; note pay per 1,000 views, view minimum and platforms.
-2. **Get the source** – open and download the content the campaign provides.
-3. **Find the moments** – plan 3+ clips with start/end times and a hook.
-4. **Edit the clip** – 9:16, captions, hook in the first 2 seconds (CapCut recipe included).
-5. **Write the caption** – with every required hashtag and mention.
-6. **Post it** – save each post link per platform.
-7. **Submit and track** – mark clips submitted, enter views, see estimated earnings.
+- **Home** – a big earnings-goal progress bar (estimated vs paid out), a bar showing every clip by stage, key stats, a do-next list, and earnings by campaign.
+- **Sidebar** – navigation, add a campaign by pasting its link, a do-next widget and a campaigns widget with progress bars.
+- **Clips** – every clip across campaigns, filtered by stage (Planned → Edited → Captioned → Posted → Submitted → Paid) or searched.
+- **Campaigns** – a 7-step guide per campaign: read the brief, get the source, find the moments, edit, write the caption, post, submit and track.
 
-## Using it
+The do-next list moves each clip forward: copy its post links, open the campaign on Vyro or Whop, mark it submitted, and update views every 24 hours.
 
-- **On Claude:** the hosted version saves campaigns to your Claude account and has "Fill in from the brief", "Find moments" and "Write with Claude" buttons.
-- **Anywhere else** (opening `index.html`, or GitHub Pages): everything works except the Claude buttons, and campaigns are saved in that browser only.
+## Turn it into an app
 
-To host it on GitHub Pages: repo **Settings → Pages → Deploy from a branch → main / (root)**.
+1. Turn on GitHub Pages: repo **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.
+2. Open `https://horsmancode.github.io/Clipping/` in Edge or Chrome.
+3. Click **Install as app** in the sidebar, or the install icon in the address bar. On a phone, use **Add to Home screen**.
+
+It then opens in its own window with its own icon, and still opens without internet.
+
+## Where your data is saved
+
+On GitHub Pages and in the installed app, campaigns are saved **on that device** (browser storage). The version hosted on Claude also saves to your Claude account and has Claude buttons for reading briefs, finding moments and writing captions.
+
+## How it links to Vyro and Whop
+
+Neither site lets other tools read your views or earnings, so Clip coach opens the right campaign page and copies your post links for you to submit. Copy views and payouts back from their dashboards.
 
 ## Never commit passwords
 
-This page never asks for passwords. Don't add account logins, `.docx` notes or `.env` files to this repo; `.gitignore` blocks the common ones.
+This app never asks for passwords. Don't add account logins, `.docx` notes or `.env` files to this repo; `.gitignore` blocks the common ones.
