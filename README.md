@@ -8,6 +8,7 @@ A clipping workspace for Vyro, Whop Content Rewards and Clipping.io campaigns, f
 - **Sidebar** – navigation, add a campaign by pasting its link, a do-next widget and a campaigns widget with progress bars.
 - **Clips** – every clip across campaigns, filtered by stage (Planned → Edited → Captioned → Posted → Submitted → Paid) or searched.
 - **Campaigns** – a 7-step guide per campaign: read the brief, get the source, find the moments, edit, write the caption, post, submit and track.
+- **Clipper** – cuts vertical 9:16 clips from your source video right in the app: crop or fit over a blurred background, hook text for the first seconds, a line along the bottom. It can scan the audio to find the loudest moments, and make every clip in a campaign in one go. Your video never leaves your computer. Clips record in real time, so keep the window on screen while it works (Chrome or Edge on a computer).
 
 The do-next list moves each clip forward: copy its post links, open the campaign on Vyro or Whop, mark it submitted, and update views every 24 hours.
 
