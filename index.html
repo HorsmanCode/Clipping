@@ -4,70 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clip coach</title>
-<meta name="claude:search" content="A step-by-step coach for clipping campaigns on Vyro and Whop Content Rewards. Paste a campaign link, then work through seven steps: read the brief, get the source, find moments, edit, write the caption, post, and submit and track views and estimated earnings. Bold red and charcoal page with a phone and timeline illustration, a campaign list and a checklist wizard.">
+<meta name="claude:search" content="A clipping workspace for Vyro and Whop Content Rewards campaigns, on a black background with a sidebar on the left. The home screen shows a big earnings goal progress bar, a clip pipeline bar, stats and a do-next list; a clips table tracks every clip from planned to paid; each campaign has a seven-step guide from brief to submission.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#14161c,#f1f1f4);--mut:light-dark(#5b5e69,#a4a7b3);--line:light-dark(#e2e3e8,#2b2d36);--soft:light-dark(#f4f4f6,#1b1d24);--red:light-dark(#ff4a2b,#d9381c);--yel:#ffe14d;--char:#14161c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#000;--ink:#f3f3f5;--mut:#9a9caa;--line:#26272e;--soft:#111216;--card:#17181d;--red:#ff4a2b;--yel:#ffe14d}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6vw,56px);font-weight:800;letter-spacing:-.02em}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
 h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
-h3{font-size:19px;font-weight:700}
+h3{font-size:18px;font-weight:700}
 a{color:inherit}
 .small{font-size:14px;color:var(--mut)}
-button,input,textarea,select{font:inherit;font-size:16px}
-button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink)}
+button,input,textarea{font:inherit;font-size:16px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:#000;font-weight:700;cursor:pointer;text-decoration:none}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink)}
+button.red{background:var(--red);border-color:var(--red);color:#000}
+button.sm,.btn.sm{min-height:38px;padding:0 12px;font-size:15px}
 button:disabled{opacity:.5;cursor:wait}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input[type=text],input[type=url],input[type=number],textarea{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text],input[type=url],input[type=number],input[type=search],textarea{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
 label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
-.ai-only{display:none}body.ai .ai-only{display:inline-flex;align-items:center}body.ai .box.ai-only{display:block}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}.btn.ghost{background:transparent;color:var(--ink)}
+.ai-only{display:none!important}body.ai .ai-only{display:inline-flex!important}body.ai .box.ai-only,body.ai div.ai-only{display:block!important}
+[hidden]{display:none!important}
 
-/* hero */
-.hero{background:var(--red);color:var(--char)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero p{font-size:18px;max-width:34em;margin:14px 0 22px}
-.hero form{display:flex;gap:10px;flex-wrap:wrap;max-width:620px}
-.hero input{flex:1 1 260px;border:2px solid var(--char);background:#fff;color:var(--char)}
-.hero button{background:var(--char);border-color:var(--char);color:#fff}
-.hero .small{color:var(--char);opacity:.85;margin-top:12px;min-height:1.5em}
-.hero svg{width:100%;max-height:430px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:300px}}
+/* shell */
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+.side{background:var(--soft);border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.main{padding:clamp(20px,3.5vw,44px) max(4vw,16px);max-width:1180px;width:100%}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
+.brand{display:flex;align-items:center;gap:12px}
+.brand i{width:40px;height:40px;border-radius:11px;background:var(--red);display:grid;place-items:center;flex:none}
+.brand i::after{content:"";border-left:13px solid #000;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.brand span{display:block;font-size:13px;color:var(--mut)}
+nav{display:grid;gap:4px}
+nav a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;text-decoration:none;color:var(--mut)}
+nav a:hover{color:var(--ink);background:var(--card)}
+nav a.on{background:var(--card);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
+nav a b{font-size:13px;background:var(--line);color:var(--ink);border-radius:99px;padding:1px 8px}
+#new{display:grid;gap:8px}
+#detect{margin:-8px 0 0;font-size:13px;color:var(--mut)}
+#detect:empty{display:none}
+.wid{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.wid h3{font-size:15px;color:var(--mut);font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.wl{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.wl button{width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:6px 8px;min-height:40px;border-radius:8px;font-weight:500;font-size:15px;display:block}
+.wl button:hover{background:var(--soft)}
+.wl small{display:block;color:var(--mut);font-size:13px}
+.mini{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.mini i{display:block;height:100%;background:var(--red)}
+.side-foot{margin-top:auto;display:grid;gap:8px}
 
-/* app */
-.app{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-@media(max-width:900px){.app{grid-template-columns:1fr}}
-aside h3{margin-bottom:10px}
-.camp{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:12px 14px;margin-bottom:8px;height:auto;font-weight:500}
-.camp.on{border-color:var(--ink)}
-.camp b{display:block;font-size:16px}
-.camp span{font-size:14px;color:var(--mut)}
-.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--red)}
-#sync{margin-top:6px}
+/* home */
+.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:22px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.amt{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+.amt span{font-size:.4em;color:var(--mut);font-weight:600}
+.goal{display:flex;gap:8px;align-items:center}
+.goal input{width:120px}
+.pbar{height:30px;border-radius:15px;background:var(--soft);border:1px solid var(--line);overflow:hidden;position:relative}
+.pbar i{position:absolute;inset:0 auto 0 0;border-radius:15px}
+.pbar .est{background:var(--red)}
+.pbar .pd{background:var(--yel)}
+.pmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stack-bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:22px 0 10px}
+.stack-bar i{display:block;height:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:clamp(28px,3.6vw,38px);line-height:1.05;font-weight:800}
+.stat span{font-size:14px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.sec>h3{margin-bottom:12px}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.todo li{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.todo .what{flex:1 1 220px}
+.todo .what b{display:block}
+.todo .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.todo input{width:130px;min-height:38px;padding:6px 10px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;background:var(--yel);color:#000}
+.tag.Vyro{background:var(--red)}
+.hrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(2.5em,auto);gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.hrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .tr{height:20px;background:var(--soft);border-radius:6px;overflow:hidden;position:relative}
+.hrow .tr i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.hrow .tr i.pd{background:var(--yel);top:auto;height:40%}
+.hrow b{text-align:right}
+.plan{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;margin-top:10px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px;margin-bottom:22px}
 
+/* campaign */
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
-.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--yel);color:var(--char);font-size:14px;font-weight:700;margin-right:8px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--yel);color:#000;font-size:14px;font-weight:700;margin-right:8px}
 .steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
-.steps button{flex:none;background:var(--soft);color:var(--ink);border:2px solid transparent;font-weight:600;padding:0 14px}
-.steps button.on{background:var(--ink);color:var(--bg)}
+.steps button{flex:none;background:var(--card);color:var(--ink);border:2px solid transparent;font-weight:600;padding:0 14px}
+.steps button.on{background:var(--ink);color:#000}
 .steps button.done:not(.on){border-color:var(--red)}
 .steps button.done::before{content:"✓ ";color:var(--red)}
-.steps button.on.done::before{color:var(--yel)}
-.panel{border-top:4px solid var(--ink);padding-top:20px}
-.panel>p{max-width:62ch;margin:8px 0 18px}
+.panel{border-top:3px solid var(--red);padding-top:20px}
+.panel>p{max-width:62ch;margin:8px 0 18px;color:var(--mut)}
 .checks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:6px}
-.checks label{display:flex;gap:12px;align-items:center;font-weight:500;min-height:44px;padding:6px 12px;background:var(--soft);border-radius:10px;cursor:pointer;margin:0}
+.checks label{display:flex;gap:12px;align-items:center;font-weight:500;min-height:44px;padding:6px 12px;background:var(--card);border-radius:10px;cursor:pointer;margin:0}
 .checks input{width:22px;height:22px;accent-color:var(--red);flex:none}
 .checks input:checked+span{text-decoration:line-through;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:16px}
@@ -75,96 +123,75 @@ aside h3{margin-bottom:10px}
 .pl{display:flex;flex-wrap:wrap;gap:8px}
 .pl label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;font-weight:500;margin:0;cursor:pointer}
 .pl input{width:18px;height:18px;accent-color:var(--red)}
-.box{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .tip{border-left:4px solid var(--yel);padding:4px 0 4px 14px;margin:0 0 16px;max-width:66ch}
 .tip ul{margin:6px 0 0;padding-left:20px}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
-.err{color:light-dark(#b3261e,#ff8a80);font-size:15px;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:20px}
-.stat{background:var(--char);color:#fff;border-radius:14px;padding:16px}
-.stat b{display:block;font-size:clamp(30px,4vw,42px);line-height:1.05;font-weight:800}
-.stat.hi{background:var(--yel);color:var(--char)}
-.stat span{font-size:14px;opacity:.85}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;counter-reset:s;list-style:none;padding:0;margin:20px 0 0}
-.how li{background:var(--soft);border-radius:12px;padding:14px;counter-increment:s}
-.how li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--char);font-weight:800;margin-bottom:8px}
-.how b{display:block}
-.how span{font-size:14px;color:var(--mut)}
-footer{background:var(--char);color:#e9e9ee}
-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
-footer p{margin:6px 0 0;font-size:15px;color:#c3c5cf;max-width:46ch}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.err{color:#ff8a80;font-size:15px;margin-top:8px}
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.ccards button{display:block;height:auto;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:16px;font-weight:500}
+.ccards b{display:block;font-size:18px;margin-bottom:4px}
+
+/* clips */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters button{background:var(--card);color:var(--ink);border-color:transparent;font-weight:600}
+.filters button.on{background:var(--ink);color:#000}
+.filters input{flex:1 1 220px;max-width:340px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.num,th.num{text-align:right}
+.st{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700;border:1.5px solid var(--line)}
+.st.Posted{border-color:var(--red);color:var(--red)}
+.st.Submitted{background:var(--red);color:#000;border-color:var(--red)}
+.st.Paid{background:var(--yel);color:#000;border-color:var(--yel)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.notes p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.pbar i,.mini i,.hrow .tr i{transition:width .4s}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band hero">
-  <div class="wrap">
-    <div>
-      <h1>Clip coach</h1>
-      <p>Paste a campaign link from Vyro or Whop Content Rewards. Clip coach walks you through every step, from reading the brief to a posted clip that's submitted and getting paid views.</p>
-      <form id="new">
-        <input id="link" type="url" placeholder="https://vyro.com/... or https://whop.com/..." aria-label="Campaign link" required>
-        <button type="submit">Start campaign</button>
-      </form>
-      <p class="small" id="detect">Works with Vyro, Whop Content Rewards, Clipping.io or any campaign link.</p>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><i aria-hidden="true"></i><div><h1>Clip coach</h1><span>Vyro and Whop Content Rewards</span></div></div>
+    <nav aria-label="Workspace">
+      <a href="#home" id="n-home">Home</a>
+      <a href="#clips" id="n-clips">Clips <b id="cnt-clips">0</b></a>
+      <a href="#campaigns" id="n-campaigns">Campaigns <b id="cnt-camps">0</b></a>
+    </nav>
+    <form id="new">
+      <label for="link">Add a campaign</label>
+      <input id="link" type="url" placeholder="Paste a Vyro or Whop link" required>
+      <button type="submit" class="red">Add campaign</button>
+    </form>
+    <p id="detect"></p>
+    <div class="wid"><h3>Do next <span id="w-todo-n"></span></h3><ul class="wl" id="w-todo"></ul></div>
+    <div class="wid"><h3>Campaigns</h3><ul class="wl" id="w-camps"></ul></div>
+    <div class="side-foot">
+      <button type="button" class="ghost" id="install" hidden>Install as app</button>
+      <p class="small" id="sync">Loading…</p>
     </div>
-    <svg viewBox="0 0 380 430" role="img" aria-label="A phone showing a vertical clip with captions, above an editing timeline">
-      <defs>
-        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f52"/><stop offset="1" stop-color="#1d2030"/></linearGradient>
-        <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset="1" stop-color="#ffb23d"/></linearGradient>
-        <clipPath id="sc"><rect x="112" y="28" width="156" height="320" rx="18"/></clipPath>
-      </defs>
-      <ellipse cx="196" cy="374" rx="110" ry="10" fill="#14161c" opacity=".25"/>
-      <rect x="98" y="12" width="184" height="352" rx="30" fill="#14161c"/>
-      <rect x="102" y="16" width="176" height="344" rx="27" fill="none" stroke="#3b3e49" stroke-width="2"/>
-      <rect x="112" y="28" width="156" height="320" rx="18" fill="url(#scr)"/>
-      <g clip-path="url(#sc)">
-        <circle cx="248" cy="70" r="70" fill="url(#glow)" opacity=".35"/>
-        <path d="M130 348 C130 270 160 245 190 245 C220 245 250 270 250 348Z" fill="#ff4a2b"/>
-        <path d="M190 245 C220 245 250 270 250 348 L230 348 C228 290 214 262 190 258Z" fill="#c9341b"/>
-        <circle cx="190" cy="200" r="38" fill="#f2c7a5"/>
-        <path d="M190 162 a38 38 0 0 1 38 38 a38 38 0 0 1 -6 20 a36 36 0 0 0 -32 -58Z" fill="#d9a888"/>
-        <path d="M152 196 C150 160 230 150 228 196 C222 176 160 176 152 196Z" fill="#14161c"/>
-        <rect x="128" y="276" width="124" height="34" rx="8" fill="#14161c" opacity=".85"/>
-        <text x="190" y="299" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#ffe14d">wait for it…</text>
-        <circle cx="250" cy="150" r="9" fill="#fff" opacity=".9"/>
-        <circle cx="250" cy="176" r="9" fill="#fff" opacity=".9"/>
-        <circle cx="250" cy="202" r="9" fill="#fff" opacity=".9"/>
-      </g>
-      <rect x="168" y="22" width="44" height="5" rx="2.5" fill="#3b3e49"/>
-      <rect x="292" y="40" width="58" height="28" rx="14" fill="#14161c"/>
-      <text x="321" y="59" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="14" fill="#fff">9:16</text>
-      <path d="M292 54 L270 70" stroke="#14161c" stroke-width="2"/>
-      <text x="22" y="296" font-family="Archivo,sans-serif" font-weight="700" font-size="14" fill="#14161c">captions</text>
-      <path d="M86 292 L126 292" stroke="#14161c" stroke-width="2"/>
-      <rect x="20" y="392" width="340" height="26" rx="6" fill="#14161c" opacity=".3"/>
-      <rect x="128" y="392" width="112" height="26" rx="6" fill="#ffe14d" stroke="#14161c" stroke-width="2"/>
-      <rect x="160" y="386" width="3" height="38" fill="#14161c"/>
-      <text x="184" y="410" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#14161c">0:42 clip</text>
-      <text x="22" y="384" font-family="Archivo,sans-serif" font-weight="700" font-size="13" fill="#14161c">source video</text>
-    </svg>
-  </div>
-</header>
+  </aside>
 
-<main class="band">
-  <div class="wrap app">
-    <aside>
-      <h3>Your campaigns</h3>
-      <div id="list"></div>
-      <p class="small" id="sync">Connecting…</p>
-    </aside>
-    <section id="work" aria-live="polite"></section>
-  </div>
-</main>
+  <main class="main">
+    <section id="v-home"></section>
+    <section id="v-clips" hidden>
+      <div class="head"><h2>All clips</h2><span class="small" id="clip-count"></span></div>
+      <div class="filters" id="filters"></div>
+      <div id="clip-table"></div>
+    </section>
+    <section id="v-campaigns" hidden><div id="work" aria-live="polite"></div></section>
 
-<footer class="band">
-  <div class="wrap">
-    <div><h3>Never type passwords here</h3><p>Clip coach never asks for your passwords. Log in to Vyro, Whop, TikTok, Instagram and YouTube yourself, in their own apps.</p></div>
-    <div><h3>Why you paste the brief</h3><p>This page can't open Vyro or Whop for you. Copy the campaign's rules and paste them in step one, and Claude fills in the details.</p></div>
-    <div><h3>Stay paid</h3><p>Only post real clips from real accounts. Bought views, bots or reposting someone else's clip gets submissions rejected and accounts banned.</p></div>
-  </div>
-</footer>
+    <div class="notes">
+      <div><h3>Never type passwords here</h3><p>Clip coach never asks for your passwords. Log in to Vyro, Whop, TikTok, Instagram and YouTube yourself, in their own apps.</p></div>
+      <div><h3>How it links to Vyro and Whop</h3><p>Neither site lets other tools read your views or earnings, so Clip coach opens the right campaign page and copies your post links for you to submit. Copy views and payouts back from their dashboards.</p></div>
+      <div><h3>Stay paid</h3><p>Only post real clips from real accounts. Bought views, bots or reposting someone else's clip gets submissions rejected and accounts banned.</p></div>
+    </div>
+  </main>
+</div>
 
 <script>
 {
@@ -172,6 +199,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const https=u=>/^https:\/\/[^\s]+$/i.test(String(u||'').trim())?String(u).trim():'';
 const PLAT=['TikTok','Instagram Reels','YouTube Shorts','X','Facebook Reels','Snapchat'];
+const STAGES=['Planned','Edited','Captioned','Posted','Submitted','Paid'];
+const STAGE_COL={Planned:'#3a3b44',Edited:'#6b6d7a',Captioned:'#a9abb8',Posted:'#ff8a6b',Submitted:'#ff4a2b',Paid:'#ffe14d'};
+const STAGE_STEP={Planned:3,Edited:4,Captioned:5,Posted:6,Submitted:6,Paid:6};
 const STEPS=[
  {k:'brief',t:'Read the brief',d:'Every campaign has its own rules, and breaking one gets the clip rejected. Paste the campaign brief here so the rules are always in front of you.',checks:['Opened the campaign page and read every rule','Joined the campaign on the site','Noted the pay rate and the view minimum','Noted which platforms count']},
  {k:'source',t:'Get the source',d:'Only clip the content the campaign gives you or names. Grab it in the best quality you can.',checks:['Opened the source link from the brief','Downloaded the video in the best quality offered','Checked the brief for banned topics or parts to skip']},
@@ -187,26 +217,33 @@ const SITE={
  'Clipping.io':'Clipping.io campaign. Join it, then submit each post link on the campaign page.',
  Other:'Campaign link saved. Follow that site\'s rules for joining and submitting.'
 };
-const LS='clipcoach.v1',LSC='clipcoach.cur';
-let state={campaigns:{},cur:null};
-let db=null,path='',sample=null,synced=false,armedDel=false;
+const LS='clipcoach.v1',LSC='clipcoach.cur',LSG='clipcoach.goal',DAY=864e5,SETTINGS='_settings';
+let state={campaigns:{},cur:null,goal:100},view='home',filter='All',query='',planText='';
+let db=null,col='',sample=null,synced=false,armedDel=false;
 const timers={},busy={},dirty={},known=new Set();
 const newId=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
 
 function readLS(){try{return JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){return{}}}
-function writeLS(){try{localStorage.setItem(LS,JSON.stringify(state.campaigns));localStorage.setItem(LSC,state.cur||'')}catch(e){}}
+function writeLS(){try{localStorage.setItem(LS,JSON.stringify(state.campaigns));localStorage.setItem(LSC,state.cur||'');localStorage.setItem(LSG,String(state.goal))}catch(e){}}
 function setSync(t){$('#sync').textContent=t}
 
 function detect(u){try{const h=new URL(u).hostname.replace(/^www\./,'');if(/(^|\.)vyro\.com$/.test(h))return'Vyro';if(/(^|\.)whop\.com$/.test(h))return'Whop';if(/(^|\.)clipping\.io$/.test(h))return'Clipping.io';return'Other'}catch(e){return null}}
+function fix(c){c.checks=c.checks||{};c.clips=c.clips||[];c.platforms=c.platforms||[];c.status=c.status||'active';c.step=c.step||0;for(const x of c.clips)x.posts=x.posts||{};return c}
 const cur=()=>state.campaigns[state.cur]||null;
+const camps=()=>Object.values(state.campaigns).sort((a,b)=>(a.status==='ended')-(b.status==='ended')||b.created-a.created);
 const title=c=>c.name||(c.platform+' campaign');
 function prog(c){let n=0,t=0;for(const s of STEPS){t+=s.checks.length;n+=(c.checks[s.k]||[]).filter(Boolean).length}return t?Math.round(n/t*100):0}
 const stepDone=(c,s)=>(c.checks[s.k]||[]).filter(Boolean).length===s.checks.length;
+const postLinks=x=>Object.entries(x.posts||{}).map(([p,u])=>[p,https(u)]).filter(([,u])=>u);
+function stage(x){if(x.paid)return'Paid';if(x.submitted)return'Submitted';if(postLinks(x).length)return'Posted';if(String(x.caption||'').trim())return'Captioned';if(x.edited)return'Edited';return'Planned'}
+const clipEarn=(c,x)=>{const v=Number(x.views)||0,min=Number(c.minViews)||0;return v<min?0:v/1000*(Number(c.rate)||0)};
 const views=c=>c.clips.reduce((a,x)=>a+(Number(x.views)||0),0);
-const earn=c=>views(c)/1000*(Number(c.rate)||0);
+const earn=c=>c.clips.reduce((a,x)=>a+clipEarn(c,x),0);
 const money=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const plats=c=>c.platforms.length?c.platforms:PLAT.slice(0,3);
+const ago=t=>{if(!t)return'never';const h=Math.round((Date.now()-t)/36e5);return h<1?'just now':h<24?h+'h ago':Math.round(h/24)+'d ago'};
 
+/* ---------- saving ---------- */
 function save(c,now){
   c.updated=Date.now();writeLS();
   if(!db)return;
@@ -216,24 +253,118 @@ function save(c,now){
 async function push(id){
   delete timers[id];
   if(busy[id]){dirty[id]=1;return}
-  const c=state.campaigns[id];if(!c)return;
+  const c=id===SETTINGS?{goal:state.goal,updated:Date.now()}:state.campaigns[id];if(!c)return;
   busy[id]=1;setSync('Saving…');
-  try{await db.doc(path+'/'+id).set(JSON.parse(JSON.stringify(c)));known.add(id);setSync('Saved to your Claude account')}
-  catch(e){setSync('Not saved online ('+(e&&e.message||'error')+'). Kept in this browser.')}
+  try{await db.doc(col+'/'+id).set(JSON.parse(JSON.stringify(c)));known.add(id);setSync('Saved to your Claude account')}
+  catch(e){setSync('Not saved online ('+(e&&e.message||'error')+'). Kept on this device.')}
   busy[id]=0;
   if(dirty[id]){dirty[id]=0;push(id)}
 }
-
-function renderList(){
-  const cs=Object.values(state.campaigns).sort((a,b)=>b.created-a.created);
-  $('#list').innerHTML=cs.length?cs.map(c=>`<button class="camp${c.id===state.cur?' on':''}" data-act="open" data-id="${esc(c.id)}"><b>${esc(title(c))}</b><span>${esc(c.platform)} · ${c.clips.length} clip${c.clips.length===1?'':'s'} · ${money(earn(c))}</span><div class="bar"><i style="width:${prog(c)}%"></i></div></button>`).join(''):'<p class="small">No campaigns yet. Paste a link above to start one.</p>';
+function saveGoal(){writeLS();if(!db)return;clearTimeout(timers[SETTINGS]);timers[SETTINGS]=setTimeout(()=>push(SETTINGS),700)}
+async function copy(text,b,label){
+  try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}
+  setTimeout(()=>{b.textContent=label},1600);
 }
 
+/* ---------- tasks ---------- */
+function tasks(){
+  const out=[];
+  for(const c of camps()){
+    if(c.status==='ended')continue;
+    if(!c.brief&&!c.rules)out.push({p:0,c,txt:'Paste the brief',sub:'Get the rules and pay rate in first.',go:0});
+    else if(!c.clips.length)out.push({p:6,c,txt:'Plan your first clips',sub:'Find 3 or more moments.',go:2});
+    for(const x of c.clips){
+      const s=stage(x),n=x.title||'Untitled clip';
+      if(s==='Posted')out.push({p:1,c,x,kind:'submit',txt:`Submit “${n}”`,sub:`${postLinks(x).length} post link${postLinks(x).length===1?'':'s'} ready to submit on ${c.platform}.`,go:6});
+      else if(s==='Submitted'&&Date.now()-(x.viewsAt||0)>DAY)out.push({p:2,c,x,kind:'views',txt:`Update views on “${n}”`,sub:`Last checked ${ago(x.viewsAt)}.`,go:6});
+      else if(s==='Captioned')out.push({p:3,c,x,txt:`Post “${n}”`,sub:'Caption ready. Post it and paste the links.',go:5});
+      else if(s==='Edited')out.push({p:4,c,x,txt:`Caption “${n}”`,sub:'Edited. It needs a caption.',go:4});
+      else if(s==='Planned')out.push({p:5,c,x,txt:`Edit “${n}”`,sub:`${x.start||'?'}–${x.end||'?'}`,go:3});
+    }
+  }
+  return out.sort((a,b)=>a.p-b.p);
+}
+
+/* ---------- sidebar ---------- */
+function renderSide(){
+  const cs=camps(),T=tasks(),nClips=cs.reduce((a,c)=>a+c.clips.length,0);
+  $('#cnt-clips').textContent=nClips;$('#cnt-camps').textContent=cs.length;
+  $('#w-todo-n').textContent=T.length?T.length:'';
+  $('#w-todo').innerHTML=T.length?T.slice(0,4).map(t=>`<li><button data-act="topen" data-c="${esc(t.c.id)}" data-go="${t.go}">${esc(t.txt)}<small>${esc(title(t.c))}</small></button></li>`).join('')+(T.length>4?`<li class="small" style="padding:4px 8px">${T.length-4} more on Home</li>`:''):'<li class="small">Nothing waiting.</li>';
+  $('#w-camps').innerHTML=cs.length?cs.slice(0,6).map(c=>`<li><button data-act="open" data-id="${esc(c.id)}">${esc(title(c))}<small>${esc(c.platform)}${c.status==='ended'?' · ended':''} · ${money(earn(c))}</small><div class="mini"><i style="width:${prog(c)}%"></i></div></button></li>`).join(''):'<li class="small">No campaigns yet.</li>';
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  const cs=camps(),all=cs.flatMap(c=>c.clips.map(x=>({c,x})));
+  const totE=cs.reduce((a,c)=>a+earn(c),0),totV=cs.reduce((a,c)=>a+views(c),0),paid=cs.reduce((a,c)=>a+(Number(c.paidOut)||0),0);
+  const goal=Math.max(1,Number(state.goal)||100),pctE=Math.min(100,totE/goal*100),pctP=Math.min(100,paid/goal*100);
+  const T=tasks(),shown=T.slice(0,10);
+  const counts=STAGES.map(s=>all.filter(o=>stage(o.x)===s).length);
+  const live=counts[3]+counts[4]+counts[5];
+  const maxE=Math.max(1,...cs.map(c=>Math.max(earn(c),Number(c.paidOut)||0)));
+  $('#v-home').innerHTML=`
+   <div class="hero">
+    <div class="hero-top">
+     <div><p class="small" style="margin:0 0 6px">Earnings goal progress</p><div class="amt">${money(totE)} <span>of ${money(goal)}</span></div></div>
+     <div class="goal"><label for="goal" style="margin:0">Goal $</label><input type="number" id="goal" min="1" step="1" value="${esc(state.goal)}"></div>
+    </div>
+    <div class="pbar" role="progressbar" aria-label="Earnings goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pctE)}"><i class="est" style="width:${pctE}%"></i><i class="pd" style="width:${pctP}%"></i></div>
+    <div class="pmeta"><span class="key"><span><i style="background:var(--red)"></i>Estimated ${money(totE)}</span><span><i style="background:var(--yel)"></i>Paid out ${money(paid)}</span></span><b id="pct">${Math.round(pctE)}% of goal</b></div>
+    <div class="stack-bar" aria-label="Clips by stage">${all.length?STAGES.map((s,i)=>counts[i]?`<i title="${s}: ${counts[i]}" style="width:${counts[i]/all.length*100}%;background:${STAGE_COL[s]}"></i>`:'').join(''):''}</div>
+    <div class="key">${STAGES.map((s,i)=>`<span><i style="background:${STAGE_COL[s]}"></i>${s} ${counts[i]}</span>`).join('')}</div>
+   </div>
+   <div class="stats">
+    <div class="stat"><b>${totV.toLocaleString()}</b><span>total views</span></div>
+    <div class="stat"><b>${live}</b><span>clips posted</span></div>
+    <div class="stat"><b>${counts[4]+counts[5]}</b><span>clips submitted</span></div>
+    <div class="stat"><b>${cs.filter(c=>c.status!=='ended').length}</b><span>active campaigns</span></div>
+   </div>
+   ${cs.length?'':`<div class="empty"><h2>Add your first campaign</h2><p style="max-width:60ch;color:var(--mut)">Paste a campaign link from Vyro or Whop in the sidebar. Each campaign gets a 7-step guide, and every clip you plan shows up here with what to do next.</p></div>`}
+   <div class="cols">
+    <div class="sec"><h3>Do next${T.length?` (${T.length})`:''}</h3>
+     ${T.length?`<ul class="todo">${shown.map(todoHtml).join('')}</ul>${T.length>shown.length?`<p class="small">${T.length-shown.length} more after these.</p>`:''}`:`<p class="small">${cs.length?'Nothing waiting. Plan more clips or add a campaign.':'Tasks appear here once you add a campaign.'}</p>`}
+     <div class="ai-only" style="margin-top:16px"><button class="ghost" data-act="plan">Plan my day with Claude</button><div class="err" id="e-plan"></div>${planText?'<div class="plan" id="plan-out"></div>':''}</div>
+    </div>
+    <div class="sec"><h3>Earnings by campaign</h3>
+     ${cs.length?cs.map(c=>`<div class="hrow"><span title="${esc(title(c))}">${esc(title(c))}</span><div class="tr"><i style="width:${earn(c)/maxE*100}%"></i><i class="pd" style="width:${(Number(c.paidOut)||0)/maxE*100}%"></i></div><b>${money(earn(c))}</b></div>`).join(''):'<p class="small">No campaigns yet.</p>'}
+    </div>
+   </div>`;
+  const po=$('#plan-out');if(po)po.textContent=planText;
+}
+function todoHtml(t){
+  const c=t.c,x=t.x,u=https(c.link);
+  let acts='';
+  if(t.kind==='submit')acts=`<button class="sm ghost" data-act="tcopy" data-c="${esc(c.id)}" data-x="${esc(x.id)}">Copy links</button>${u?`<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener">Open ${esc(c.platform)} ↗</a>`:''}<button class="sm" data-act="tsub" data-c="${esc(c.id)}" data-x="${esc(x.id)}">Mark submitted</button>`;
+  else if(t.kind==='views')acts=`<input type="number" min="0" id="dv-${esc(x.id)}" aria-label="Views" placeholder="Views" value="${esc(x.views)}"><button class="sm" data-act="tviews" data-c="${esc(c.id)}" data-x="${esc(x.id)}">Save</button>`;
+  else acts=`<button class="sm" data-act="topen" data-c="${esc(c.id)}" data-go="${t.go}">Open</button>`;
+  return `<li><div class="what"><b>${esc(t.txt)}</b><span class="small"><span class="tag ${esc(c.platform)}">${esc(c.platform)}</span> ${esc(title(c))} · ${esc(t.sub)}</span></div><div class="acts">${acts}</div></li>`;
+}
+
+/* ---------- clips ---------- */
+function clipRows(){
+  return camps().flatMap(c=>c.clips.map(x=>({c,x,s:stage(x)})))
+   .filter(o=>(filter==='All'||o.s===filter)&&(!query||(o.x.title+' '+title(o.c)+' '+o.x.hook).toLowerCase().includes(query)));
+}
+function renderClips(){
+  const all=camps().flatMap(c=>c.clips.map(x=>stage(x)));
+  $('#filters').innerHTML=['All',...STAGES].map(s=>`<button class="sm${filter===s?' on':''}" data-act="filter" data-s="${s}">${s} ${s==='All'?all.length:all.filter(v=>v===s).length}</button>`).join('')+`<input type="search" id="clip-q" placeholder="Search clips" aria-label="Search clips" value="${esc(query)}">`;
+  renderClipTable();
+}
+function renderClipTable(){
+  const rows=clipRows();
+  $('#clip-count').textContent=rows.length+' shown';
+  $('#clip-table').innerHTML=rows.length?`<table class="stack"><thead><tr><th>Clip</th><th>Campaign</th><th>Stage</th><th class="num">Views</th><th class="num">Est. $</th><th></th></tr></thead><tbody>${rows.map(o=>`<tr><td><b>${esc(o.x.title||'Untitled clip')}</b><br><span class="small">${esc(o.x.start||'?')}–${esc(o.x.end||'?')}</span></td><td>${esc(title(o.c))}<br><span class="small">${esc(o.c.platform)}</span></td><td><span class="st ${o.s}">${o.s}</span></td><td class="num">${(Number(o.x.views)||0).toLocaleString()}<br><span class="small">${o.x.viewsAt?ago(o.x.viewsAt):''}</span></td><td class="num">${money(clipEarn(o.c,o.x))}</td><td><button class="sm ghost" data-act="topen" data-c="${esc(o.c.id)}" data-go="${STAGE_STEP[o.s]}">Open</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty"><p style="margin:0">${camps().length?'No clips match. Plan clips in a campaign\'s “Find the moments” step.':'Add a campaign in the sidebar to start planning clips.'}</p></div>`;
+}
+addEventListener('claude:export',e=>e.detail.setRows('#clip-table',camps().flatMap(c=>c.clips.map(x=>({Clip:x.title||'Untitled clip',Campaign:title(c),Site:c.platform,Stage:stage(x),Start:x.start||'',End:x.end||'',Hook:x.hook||'',Caption:x.caption||'',Posts:postLinks(x).map(([p,u])=>p+': '+u).join(' | '),Views:String(Number(x.views)||0),'Estimated $':money(clipEarn(c,x))})))));
+
+/* ---------- campaign ---------- */
 function checksHtml(c,s){
   const v=c.checks[s.k]||[];
   return `<ul class="checks">${s.checks.map((t,i)=>`<li><label><input type="checkbox" id="ck-${s.k}-${i}" data-ck="${s.k}" data-i="${i}"${v[i]?' checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul>`;
 }
 function field(id,lab,f,val,type='text',ph=''){return `<div><label for="${id}">${lab}</label><input type="${type}" id="${id}" data-f="${f}" value="${esc(val)}" placeholder="${esc(ph)}"${type==='number'?' min="0" step="any"':''}></div>`}
+const noClips='<p class="small">Add clips in step three first.</p>';
 
 function stepBody(c,s){
   if(s.k==='brief')return `
@@ -249,10 +380,10 @@ function stepBody(c,s){
     <div class="full"><label for="f-rules">Rules to follow</label><textarea id="f-rules" data-f="rules" placeholder="- Must tag the creator&#10;- No clips over 60 seconds">${esc(c.rules)}</textarea></div>
    </div>`;
   if(s.k==='source'){const u=https(c.source);return `
-   <div class="box">${u?`<p style="margin:0 0 10px">Source from the brief:</p><a href="${esc(u)}" target="_blank" rel="noopener" class="btn">Open the source ↗</a>`:'<p style="margin:0">No source link yet. Add it in step one, or check the campaign page for a Google Drive, YouTube or Dropbox link.</p>'}</div>
-   <div class="tip"><b>Getting the video</b><ul><li>Google Drive or Dropbox: use their Download button.</li><li>YouTube: only if the brief allows it. Download with a tool you trust, at 1080p or higher.</li><li>Keep each campaign's files in their own folder.</li></ul></div>`}
+   <div class="box">${u?`<p style="margin:0 0 10px">Source from the brief:</p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open the source ↗</a>`:'<p style="margin:0">No source link yet. Add it in step one, or check the campaign page for a Google Drive, YouTube or Dropbox link.</p>'}</div>
+   <div class="tip"><b>Getting the video</b><ul><li>Google Drive or Dropbox: use their Download button.</li><li>YouTube: only if the brief allows it, at 1080p or higher.</li><li>Keep each campaign's files in their own folder.</li></ul></div>`}
   if(s.k==='moments')return `
-   <div class="box ai-only"><label for="f-transcript">Transcript or notes (optional)</label>
+   <div class="box ai-only"><label for="f-transcript">Transcript or notes</label>
     <textarea id="f-transcript" data-f="transcript" placeholder="Paste the video's transcript with timestamps (YouTube: … under the video → Show transcript), or your own notes.">${esc(c.transcript)}</textarea>
     <div class="row"><button data-act="moments">Find moments</button><span class="small">Claude suggests 3–6 clips with times and hooks.</span></div><div class="err" id="e-moments"></div></div>
    <div class="tip"><b>What makes a strong moment</b><ul><li>A bold claim, a surprise, a laugh or a heated argument.</li><li>It starts right at the action, with no warm-up.</li><li>It ends on a payoff, not halfway through a sentence.</li></ul></div>
@@ -261,78 +392,106 @@ function stepBody(c,s){
      <div><label for="c-${x.id}-start">Starts at</label><input type="text" id="c-${x.id}-start" data-clip="${x.id}" data-cf="start" value="${esc(x.start)}" placeholder="12:05"></div>
      <div><label for="c-${x.id}-end">Ends at</label><input type="text" id="c-${x.id}-end" data-clip="${x.id}" data-cf="end" value="${esc(x.end)}" placeholder="12:48"></div>
      <div class="full"><label for="c-${x.id}-hook">Hook (first 2 seconds)</label><input type="text" id="c-${x.id}-hook" data-clip="${x.id}" data-cf="hook" value="${esc(x.hook)}"></div>
-    </div><div class="row"><button class="ghost" data-act="rmclip" data-id="${x.id}">Remove clip</button></div></div>`).join('')}
+    </div><div class="row"><button class="ghost sm" data-act="rmclip" data-id="${x.id}">Remove clip</button></div></div>`).join('')}
    <button data-act="addclip">Add a clip</button>`;
   if(s.k==='edit')return `
-   <div class="tip"><b>Quick CapCut recipe</b><ul><li>New project → import the source → set the ratio to 9:16.</li><li>Trim to each clip's start and end from step three.</li><li>Text → Auto captions. Make them big, centred and high-contrast.</li><li>Put the hook as text on screen for the first 2 seconds.</li><li>Export at 1080p, 30 fps or more.</li></ul></div>
-   ${c.clips.length?`<div class="box"><b>Clips to edit</b><ul style="margin:6px 0 0;padding-left:20px">${c.clips.map(x=>`<li>${esc(x.title||'Untitled clip')} · ${esc(x.start||'?')}–${esc(x.end||'?')}</li>`).join('')}</ul></div>`:'<p class="small">Add clips in step three to see them listed here.</p>'}`;
-  if(s.k==='caption')return c.clips.length?c.clips.map(x=>`<div class="box"><label for="c-${x.id}-cap">${esc(x.title||'Untitled clip')}</label>
+   <div class="tip"><b>Quick CapCut recipe</b><ul><li>New project → import the source → set the ratio to 9:16.</li><li>Trim to each clip's start and end.</li><li>Text → Auto captions. Make them big, centred and high-contrast.</li><li>Put the hook as text on screen for the first 2 seconds.</li><li>Export at 1080p, 30 fps or more.</li></ul></div>
+   ${c.clips.length?c.clips.map(x=>`<div class="box"><b>${esc(x.title||'Untitled clip')}</b> <span class="small">${esc(x.start||'?')}–${esc(x.end||'?')}${x.hook?' · hook: '+esc(x.hook):''}</span>
+    <div class="pl" style="margin-top:10px"><label><input type="checkbox" id="c-${x.id}-edited" data-clip="${x.id}" data-cf="edited"${x.edited?' checked':''}>Edited and exported</label></div></div>`).join(''):noClips}`;
+  if(s.k==='caption')return c.clips.length?`<div class="row ai-only" style="margin:0 0 14px"><button class="ghost" data-act="capall">Write all missing captions</button></div><div class="err" id="e-capall"></div>`+c.clips.map(x=>`<div class="box"><label for="c-${x.id}-cap">${esc(x.title||'Untitled clip')}</label>
     <textarea id="c-${x.id}-cap" data-clip="${x.id}" data-cf="caption" placeholder="Short tease + required hashtags">${esc(x.caption)}</textarea>
-    <div class="row"><button class="ai-only" data-act="cap" data-id="${x.id}">Write with Claude</button><button class="ghost" data-act="copy" data-id="${x.id}">Copy</button></div><div class="err" id="e-cap-${x.id}"></div></div>`).join(''):'<p class="small">Add clips in step three first.</p>';
-  if(s.k==='post'){const ps=plats(c);return (c.platforms.length?'':'<p class="small">No platforms picked in step one, so the three main ones are shown.</p>')+(c.clips.length?c.clips.map(x=>`<div class="box"><h3 style="margin-bottom:10px">${esc(x.title||'Untitled clip')}</h3><div class="grid" style="margin:0">${ps.map((p,i)=>`<div><label for="c-${x.id}-p${i}">${esc(p)} post link</label><input type="url" id="c-${x.id}-p${i}" data-clip="${x.id}" data-post="${esc(p)}" value="${esc((x.posts||{})[p])}" placeholder="https://"></div>`).join('')}</div></div>`).join(''):'<p class="small">Add clips in step three first.</p>')}
-  if(s.k==='submit'){const u=https(c.link);return `<div id="stats">${statsHtml(c)}</div>
-   ${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener" class="btn">Open the campaign page ↗</a></p>`:''}
+    <div class="row"><button class="ai-only sm" data-act="cap" data-id="${x.id}">Write with Claude</button><button class="ghost sm" data-act="copycap" data-id="${x.id}">Copy</button></div><div class="err" id="e-cap-${x.id}"></div></div>`).join(''):noClips;
+  if(s.k==='post'){const ps=plats(c);return (c.platforms.length?'':'<p class="small">No platforms picked in step one, so the three main ones are shown.</p>')+(c.clips.length?c.clips.map(x=>`<div class="box"><h3 style="margin-bottom:10px">${esc(x.title||'Untitled clip')}</h3><div class="grid" style="margin:0">${ps.map((p,i)=>`<div><label for="c-${x.id}-p${i}">${esc(p)} post link</label><input type="url" id="c-${x.id}-p${i}" data-clip="${x.id}" data-post="${esc(p)}" value="${esc(x.posts[p])}" placeholder="https://"></div>`).join('')}</div></div>`).join(''):noClips)}
+  if(s.k==='submit'){const u=https(c.link);return `<div id="cstats">${cstats(c)}</div>
+   <div class="row" style="margin:0 0 16px">${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open the campaign on ${esc(c.platform)} ↗</a>`:''}<button class="ghost" data-act="copyall">Copy all post links</button></div>
+   <div class="grid">${field('f-paid','Actually paid out so far ($)','paidOut',c.paidOut,'number','From your Vyro or Whop dashboard')}
+    <div><label>Campaign status</label><div class="pl"><label><input type="checkbox" id="f-ended" data-ended="1"${c.status==='ended'?' checked':''}>Campaign has ended</label></div></div></div>
    ${c.clips.length?c.clips.map(x=>`<div class="box"><h3>${esc(x.title||'Untitled clip')}</h3>
-    <div class="row">${Object.entries(x.posts||{}).filter(([,v])=>https(v)).map(([p,v])=>`<a href="${esc(https(v))}" target="_blank" rel="noopener">${esc(p)} ↗</a>`).join(' · ')||'<span class="small">No post links yet (step six).</span>'}</div>
-    <div class="grid" style="margin:12px 0 0"><div class="pl" style="align-self:end"><label><input type="checkbox" id="c-${x.id}-sub" data-clip="${x.id}" data-cf="submitted"${x.submitted?' checked':''}>Submitted</label></div>
-    <div><label for="c-${x.id}-views">Views so far (all platforms)</label><input type="number" min="0" id="c-${x.id}-views" data-clip="${x.id}" data-cf="views" value="${esc(x.views)}"></div></div></div>`).join(''):'<p class="small">Add clips in step three first.</p>'}`}
+    <div class="row">${postLinks(x).map(([p,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(p)} ↗</a>`).join(' · ')||'<span class="small">No post links yet (step six).</span>'}</div>
+    <div class="grid" style="margin:12px 0 0"><div class="pl" style="align-self:end"><label><input type="checkbox" id="c-${x.id}-sub" data-clip="${x.id}" data-cf="submitted"${x.submitted?' checked':''}>Submitted</label><label><input type="checkbox" id="c-${x.id}-paid" data-clip="${x.id}" data-cf="paid"${x.paid?' checked':''}>Paid</label></div>
+    <div><label for="c-${x.id}-views">Views so far (all platforms)</label><input type="number" min="0" id="c-${x.id}-views" data-clip="${x.id}" data-cf="views" value="${esc(x.views)}"><span class="small">Last updated ${ago(x.viewsAt)}</span></div></div></div>`).join(''):noClips}`}
   return '';
 }
-function statsHtml(c){
+function cstats(c){
   const v=views(c),min=Number(c.minViews)||0;
-  return `<div class="stats"><div class="stat hi"><b>${money(earn(c))}</b><span>estimated earnings${c.rate?` at $${esc(c.rate)} per 1,000 views`:' (add the pay rate in step one)'}</span></div>
-   <div class="stat"><b>${v.toLocaleString()}</b><span>total views${min?` · minimum ${min.toLocaleString()} per clip`:''}</span></div>
+  return `<div class="stats"><div class="stat" style="border-color:var(--yel)"><b style="color:var(--yel)">${money(earn(c))}</b><span>estimated${c.rate?` at $${esc(c.rate)} per 1,000 views`:' (add the pay rate in step one)'}${min?`, clips under ${min.toLocaleString()} views not counted`:''}</span></div>
+   <div class="stat"><b>${v.toLocaleString()}</b><span>total views</span></div>
    <div class="stat"><b>${c.clips.filter(x=>x.submitted).length} of ${c.clips.length}</b><span>clips submitted</span></div></div>`;
 }
-
 function renderWork(){
   const c=cur(),w=$('#work');
-  if(!c){w.innerHTML=`<h2>Paste a campaign link to begin</h2><p style="max-width:60ch">Each campaign gets a checklist that takes you from brief to payout. Your progress is saved, so you can come back any time.</p>
-   <ol class="how">${STEPS.map(s=>`<li><b>${esc(s.t)}</b><span>${esc(s.d.split('. ')[0])}.</span></li>`).join('')}</ol>`;return}
+  if(!c){const cs=camps();w.innerHTML=`<div class="head"><h2>Campaigns</h2></div>`+(cs.length?`<div class="ccards">${cs.map(c=>`<button data-act="open" data-id="${esc(c.id)}"><b>${esc(title(c))}</b><span class="small">${esc(c.platform)}${c.status==='ended'?' · ended':''} · ${c.clips.length} clips · ${money(earn(c))}</span><div class="mini"><i style="width:${prog(c)}%"></i></div></button>`).join('')}</div>`:`<div class="empty"><p style="margin:0">Paste a campaign link in the sidebar to add one.</p></div>`);return}
   const s=STEPS[c.step]||STEPS[0],u=https(c.link);
-  w.innerHTML=`<div class="head"><div><h2>${esc(title(c))}</h2><p class="small" style="margin:8px 0 0"><span class="chip">${esc(c.platform)}</span>${esc(SITE[c.platform]||SITE.Other)}</p></div>
-   <div class="row" style="margin:0">${u?`<a href="${esc(u)}" target="_blank" rel="noopener" class="btn ghost">Campaign page ↗</a>`:''}<button class="ghost" data-act="del">${armedDel?'Click again to delete':'Delete'}</button></div></div>
+  w.innerHTML=`<div class="head"><div><p style="margin:0 0 10px"><button class="sm ghost" data-act="allcamps">← All campaigns</button></p><h2>${esc(title(c))}</h2><p class="small" style="margin:8px 0 0"><span class="chip">${esc(c.platform)}</span>${esc(SITE[c.platform]||SITE.Other)}</p></div>
+   <div class="row" style="margin:0">${u?`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Campaign page ↗</a>`:''}<button class="ghost" data-act="del">${armedDel?'Click again to delete':'Delete'}</button></div></div>
    <div class="steps" id="stepper">${stepper(c)}</div>
    <div class="panel"><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p>${checksHtml(c,s)}${stepBody(c,s)}
-   <div class="nav"><button class="ghost" data-act="go" data-i="${c.step-1}"${c.step?'':' disabled'}>Back</button>${c.step<STEPS.length-1?`<button data-act="go" data-i="${c.step+1}">Next: ${esc(STEPS[c.step+1].t)}</button>`:''}</div></div>`;
+   <div class="nav2"><button class="ghost" data-act="go" data-i="${c.step-1}"${c.step?'':' disabled'}>Back</button>${c.step<STEPS.length-1?`<button data-act="go" data-i="${c.step+1}">Next: ${esc(STEPS[c.step+1].t)}</button>`:''}</div></div>`;
 }
 const stepper=c=>STEPS.map((s,i)=>`<button data-act="go" data-i="${i}" class="${i===c.step?'on':''}${stepDone(c,s)?' done':''}">${esc(s.t)}</button>`).join('');
-function live(c){const st=$('#stepper');if(st)st.innerHTML=stepper(c);const sx=$('#stats');if(sx)sx.innerHTML=statsHtml(c);renderList()}
+function live(c){const st=$('#stepper');if(st)st.innerHTML=stepper(c);const sx=$('#cstats');if(sx)sx.innerHTML=cstats(c);renderSide()}
 
-/* events */
-$('#link').addEventListener('input',e=>{const p=detect(e.target.value.trim());$('#detect').textContent=p?SITE[p]:'Works with Vyro, Whop Content Rewards, Clipping.io or any campaign link.'});
+/* ---------- routing ---------- */
+function route(){
+  const h=location.hash.slice(1);view=['campaigns','clips'].includes(h)?h:'home';
+  for(const v of ['home','clips','campaigns']){$('#v-'+v).hidden=v!==view;$('#n-'+v).classList.toggle('on',v===view);$('#n-'+v).toggleAttribute('aria-current',v===view)}
+  renderView();
+}
+function renderView(){renderSide();if(view==='home')renderHome();else if(view==='clips')renderClips();else renderWork()}
+function openCamp(id,step){const c=state.campaigns[id];if(!c)return;state.cur=id;armedDel=false;if(step!=null&&step!==''&&!isNaN(step)){c.step=+step;save(c)}writeLS();if(location.hash!=='#campaigns')location.hash='campaigns';else route();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- events ---------- */
+$('#link').addEventListener('input',e=>{const p=detect(e.target.value.trim());$('#detect').textContent=p?SITE[p]:''});
 $('#new').addEventListener('submit',e=>{
   e.preventDefault();const link=$('#link').value.trim();const p=detect(link);
   if(!p){$('#detect').textContent='That doesn\'t look like a link. It should start with https://';return}
-  const c={id:newId(),link,platform:p,name:'',rate:'',minViews:'',platforms:[],rules:'',source:'',brief:'',transcript:'',step:0,checks:{},clips:[],created:Date.now(),updated:Date.now()};
-  state.campaigns[c.id]=c;state.cur=c.id;armedDel=false;save(c,true);
-  $('#link').value='';renderList();renderWork();$('#work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  const c={id:newId(),link,platform:p,name:'',rate:'',minViews:'',platforms:[],rules:'',source:'',brief:'',transcript:'',step:0,checks:{},clips:[],status:'active',paidOut:'',created:Date.now(),updated:Date.now()};
+  state.campaigns[c.id]=c;save(c,true);$('#link').value='';$('#detect').textContent='';openCamp(c.id);
+});
+$('#v-home').addEventListener('input',e=>{
+  if(e.target.id!=='goal')return;const v=Number(e.target.value);if(!(v>0))return;
+  state.goal=v;saveGoal();
+  const cs=camps(),totE=cs.reduce((a,c)=>a+earn(c),0),paid=cs.reduce((a,c)=>a+(Number(c.paidOut)||0),0),pe=Math.min(100,totE/v*100);
+  $('.pbar .est').style.width=pe+'%';$('.pbar .pd').style.width=Math.min(100,paid/v*100)+'%';$('.pbar').setAttribute('aria-valuenow',Math.round(pe));
+  $('.amt span').textContent='of '+money(v);$('#pct').textContent=Math.round(pe)+'% of goal';
 });
 $('#work').addEventListener('input',e=>{
   const t=e.target,c=cur();if(!c)return;const d=t.dataset;
   if(d.f)c[d.f]=t.value;
+  else if(d.ended)c.status=t.checked?'ended':'active';
   else if(d.pl){c.platforms=c.platforms.filter(p=>p!==d.pl);if(t.checked)c.platforms.push(d.pl)}
   else if(d.ck){(c.checks[d.ck]||(c.checks[d.ck]=[]))[+d.i]=t.checked}
-  else if(d.clip){const x=c.clips.find(k=>k.id===d.clip);if(!x)return;if(d.post){(x.posts||(x.posts={}))[d.post]=t.value}else x[d.cf]=t.type==='checkbox'?t.checked:t.value}
+  else if(d.clip){const x=c.clips.find(k=>k.id===d.clip);if(!x)return;if(d.post)x.posts[d.post]=t.value;else{x[d.cf]=t.type==='checkbox'?t.checked:t.value;if(d.cf==='views')x.viewsAt=Date.now()}}
   else return;
   save(c);live(c);
 });
-$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act=open]');if(!b)return;state.cur=b.dataset.id;armedDel=false;writeLS();renderList();renderWork()});
-$('#work').addEventListener('click',async e=>{
-  const b=e.target.closest('button[data-act]');if(!b)return;const c=cur();if(!c)return;const a=b.dataset.act;
-  if(a!=='del'&&armedDel){armedDel=false}
-  if(a==='go'){c.step=Math.max(0,Math.min(STEPS.length-1,+b.dataset.i));save(c);renderWork();$('#work').scrollIntoView({block:'start'})}
-  else if(a==='addclip'){c.clips.push({id:newId(),title:'',start:'',end:'',hook:'',caption:'',posts:{},submitted:false,views:''});save(c);renderWork();renderList()}
-  else if(a==='rmclip'){c.clips=c.clips.filter(x=>x.id!==b.dataset.id);save(c);renderWork();renderList()}
+$('#filters').addEventListener('input',e=>{if(e.target.id==='clip-q'){query=e.target.value.trim().toLowerCase();renderClipTable()}});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
+  if(a==='open'){openCamp(d.id);return}
+  if(a==='topen'){openCamp(d.c,d.go);return}
+  if(a==='allcamps'){state.cur=null;writeLS();renderWork();return}
+  if(a==='filter'){filter=d.s;renderClips();return}
+  if(a==='tcopy'){const x=state.campaigns[d.c].clips.find(k=>k.id===d.x);copy(postLinks(x).map(([,u])=>u).join('\n'),b,'Copy links');return}
+  if(a==='tsub'){const c=state.campaigns[d.c],x=c.clips.find(k=>k.id===d.x);x.submitted=true;save(c);renderView();return}
+  if(a==='tviews'){const c=state.campaigns[d.c],x=c.clips.find(k=>k.id===d.x),v=$('#dv-'+x.id).value;if(v==='')return;x.views=v;x.viewsAt=Date.now();save(c);renderView();return}
+  if(a==='plan'){planDay(b);return}
+  const c=cur();if(!c)return;
+  if(a!=='del'&&armedDel)armedDel=false;
+  if(a==='go'){c.step=Math.max(0,Math.min(STEPS.length-1,+d.i));save(c);renderWork();scrollTo(0,0)}
+  else if(a==='addclip'){c.clips.push({id:newId(),title:'',start:'',end:'',hook:'',caption:'',posts:{},edited:false,submitted:false,paid:false,views:'',viewsAt:0});save(c);renderWork();renderSide()}
+  else if(a==='rmclip'){c.clips=c.clips.filter(x=>x.id!==d.id);save(c);renderWork();renderSide()}
   else if(a==='del'){
     if(!armedDel){armedDel=true;b.textContent='Click again to delete';return}
-    armedDel=false;const id=c.id;delete state.campaigns[id];state.cur=Object.keys(state.campaigns)[0]||null;writeLS();clearTimeout(timers[id]);delete timers[id];
-    if(db){try{await db.doc(path+'/'+id).delete();known.delete(id)}catch(err){setSync('Could not delete online. Try again later.')}}
-    renderList();renderWork();
+    armedDel=false;const id=c.id;delete state.campaigns[id];state.cur=null;writeLS();clearTimeout(timers[id]);delete timers[id];
+    if(db){try{await db.doc(col+'/'+id).delete();known.delete(id)}catch(err){setSync('Could not delete online. Try again later.')}}
+    renderView();
   }
-  else if(a==='copy'){const x=c.clips.find(k=>k.id===b.dataset.id);try{await navigator.clipboard.writeText(x.caption||'');b.textContent='Copied'}catch(err){const ta=$('#c-'+x.id+'-cap');ta.select();b.textContent='Selected, press Ctrl+C'}setTimeout(()=>{b.textContent='Copy'},1800)}
+  else if(a==='copycap'){const x=c.clips.find(k=>k.id===d.id);copy(x.caption||'',b,'Copy')}
+  else if(a==='copyall'){copy(c.clips.flatMap(x=>postLinks(x).map(([,u])=>u)).join('\n'),b,'Copy all post links')}
   else if(a==='fill')ask(b,'e-fill',async()=>{
-    if(!c.brief.trim())throw{message:'Paste the brief into the box first.'};
+    if(!String(c.brief||'').trim())throw{message:'Paste the brief into the box first.'};
     const v=await sample.json(`You read clipping campaign briefs from sites like Vyro and Whop Content Rewards, where creators post short clips and get paid per view. From the brief below, return JSON only, with these keys:
 {"name": short campaign name, "rate": number of US dollars paid per 1,000 views or null, "minViews": number of views needed before a clip pays or null, "platforms": array using only these exact names: ${JSON.stringify(PLAT)}, "rules": every rule as short lines each starting with "- ", "source": the https link to the content to clip, or ""}
 Use null or "" when the brief doesn't say. Don't invent anything.
@@ -346,7 +505,7 @@ ${c.brief.slice(0,12000)}`,{modelTier:'quick'});
     }
   });
   else if(a==='moments')ask(b,'e-moments',async()=>{
-    if(!c.transcript.trim())throw{message:'Paste a transcript or some notes first.'};
+    if(!String(c.transcript||'').trim())throw{message:'Paste a transcript or some notes first.'};
     const v=await sample.json(`You help a clipper pick short-form clips (TikTok, Reels, Shorts) from a long video for a paid clipping campaign.
 Campaign rules:
 ${c.rules||'(none given)'}
@@ -359,71 +518,96 @@ Transcript:
 ${c.transcript.slice(0,30000)}`,{modelTier:'default'});
     const list=v&&Array.isArray(v.clips)?v.clips:[];
     if(!list.length)throw{message:'Claude didn\'t find any moments. Try pasting more of the transcript.'};
-    for(const k of list.slice(0,6))c.clips.push({id:newId(),title:String(k.title||''),start:String(k.start||''),end:String(k.end||''),hook:String(k.hook||''),caption:'',posts:{},submitted:false,views:''});
+    for(const k of list.slice(0,6))c.clips.push({id:newId(),title:String(k.title||''),start:String(k.start||''),end:String(k.end||''),hook:String(k.hook||''),caption:'',posts:{},edited:false,submitted:false,paid:false,views:'',viewsAt:0});
   });
-  else if(a==='cap'){const x=c.clips.find(k=>k.id===b.dataset.id);ask(b,'e-cap-'+x.id,async()=>{
-    const r=await sample(`Write one caption for a short-form clip posted for a paid clipping campaign.
+  else if(a==='cap'){const x=c.clips.find(k=>k.id===d.id);ask(b,'e-cap-'+x.id,async()=>{x.caption=await writeCap(c,x)})}
+  else if(a==='capall')ask(b,'e-capall',async()=>{const todo=c.clips.filter(x=>!String(x.caption||'').trim());if(!todo.length)throw{message:'Every clip already has a caption.'};for(const x of todo){x.caption=await writeCap(c,x);save(c)}});
+});
+async function writeCap(c,x){
+  const r=await sample(`Write one caption for a short-form clip posted for a paid clipping campaign.
 Clip: ${x.title||'untitled'}. Hook: ${x.hook||'none'}.
 Campaign: ${c.name||'unnamed'}. Rules (include every required hashtag, mention or link they ask for):
 ${c.rules||'(none given)'}
 
-Write a tease under 120 characters that makes people watch to the end, then the required hashtags and mentions, then 3 to 5 fitting hashtags. No emoji overload, no quotes around it. Reply with the caption only.`,{modelTier:'quick'});
-    x.caption=(r&&r.text||'').trim();
-  })}
-});
+Write a tease under 120 characters that makes people watch to the end, then the required hashtags and mentions, then 3 to 5 fitting hashtags. No quotes around it. Reply with the caption only.`,{modelTier:'quick'});
+  return (r&&r.text||'').trim();
+}
+async function planDay(b){
+  if(!sample)return;
+  const old=b.textContent;b.disabled=true;b.textContent='Planning…';$('#e-plan').textContent='';
+  const brief=camps().filter(c=>c.status!=='ended').map(c=>({campaign:title(c),site:c.platform,payPer1000:c.rate||null,minViews:c.minViews||null,clips:c.clips.map(x=>({clip:x.title||'untitled',stage:stage(x),views:Number(x.views)||0,viewsChecked:ago(x.viewsAt)}))}));
+  try{
+    const r=await sample(`You coach someone who earns money clipping videos for Vyro and Whop Content Rewards campaigns (paid per 1,000 views). Their earnings goal is $${state.goal}. Here is their workspace as JSON:
+${JSON.stringify(brief).slice(0,12000)}
+
+Write a short plan for today: at most 6 lines, each starting with "- ", most valuable first. Favour getting posted clips submitted, keeping views up to date, and finishing clips on the best-paying campaigns. Plain text only, no headings.`,{modelTier:'quick'});
+    planText=(r&&r.text||'').trim();renderHome();
+  }catch(e){b.disabled=false;b.textContent=old;$('#e-plan').textContent=e&&e.code==='rate_limited'?'Claude is busy. Wait a minute and try again.':(e&&e.message)||'Something went wrong. Try again.'}
+}
 async function ask(b,errId,fn){
-  const c=cur();if(!sample){return}
+  const c=cur();if(!sample)return;
   const old=b.textContent;b.disabled=true;b.textContent='Working…';const er=document.getElementById(errId);if(er)er.textContent='';
-  try{await fn();save(c,true);renderWork();renderList()}
+  try{await fn();save(c,true);renderWork();renderSide()}
   catch(e){b.disabled=false;b.textContent=old;const el=document.getElementById(errId);if(!el)return;
     el.textContent=e&&e.code==='rate_limited'?'Claude is busy. Wait a minute and try again.':e&&e.code==='not_granted'?'Claude isn\'t available on this page for you.':(e&&e.message)||'Something went wrong. Try again.';
     if(e&&e.code==='not_granted')document.body.classList.remove('ai');}
 }
 
-/* storage */
+/* ---------- Claude account sync (only when opened on Claude) ---------- */
 function onRemote(snap){
   const fresh=snap.metadata?snap.metadata.fromCache===false:true;
-  const remote={};for(const s of snap.docs){const v=s.data();const id=s.id||v.id;if(id)remote[id]=v}
-  let changedCur=false;
+  const remote={};let settings=null;
+  for(const s of snap.docs){const v=s.data();const id=s.id||v.id;if(!id)continue;if(id===SETTINGS)settings=v;else remote[id]=v}
+  let changed=false;
+  if(settings&&settings.goal>0&&!timers[SETTINGS]&&!busy[SETTINGS]&&settings.goal!==state.goal){state.goal=settings.goal;changed=true}
   for(const [id,v] of Object.entries(remote)){
     known.add(id);
     if(timers[id]||busy[id])continue;
     const l=state.campaigns[id];
-    if(!l||(v.updated||0)>(l.updated||0)){state.campaigns[id]=JSON.parse(JSON.stringify(v));if(id===state.cur)changedCur=true}
+    if(!l||(v.updated||0)>(l.updated||0)){state.campaigns[id]=fix(JSON.parse(JSON.stringify(v)));changed=true}
   }
   if(fresh){
     for(const id of Object.keys(state.campaigns)){
       if(remote[id])continue;
-      if(known.has(id)&&synced){delete state.campaigns[id];if(id===state.cur){state.cur=null;changedCur=true}}
+      if(known.has(id)&&synced){delete state.campaigns[id];if(id===state.cur)state.cur=null;changed=true}
       else push(id);
     }
     synced=true;setSync('Saved to your Claude account');
   }
-  if(!state.cur){state.cur=Object.keys(state.campaigns)[0]||null;changedCur=true}
-  writeLS();renderList();
-  if(changedCur&&!$('#work').contains(document.activeElement))renderWork();
+  writeLS();
+  if(changed&&!$('main').contains(document.activeElement))renderView();else renderSide();
 }
 function connect(){
   const cl=window.claude;
-  if(!cl||!cl.use){setSync('Saved in this browser only');return}
+  if(!cl||!cl.use){setSync('Saved on this device');return}
+  setSync('Connecting…');
   cl.use('sample').then(s=>{sample=s;document.body.classList.toggle('ai',!!s)}).catch(()=>{});
-  const to=setTimeout(()=>{if(!synced)setSync('Saved in this browser only, for now')},10000);
+  const to=setTimeout(()=>{if(!synced)setSync('Saved on this device, for now')},10000);
   Promise.all([cl.use('db'),cl.use('user')]).then(async([d,u])=>{
-    if(!d||!u){clearTimeout(to);setSync('Saved in this browser only. Sign in to Claude to save to your account.');return}
-    const id=await u.id();if(!id){clearTimeout(to);setSync('Saved in this browser only');return}
-    path='data/users/'+id+'/campaigns';db=d;
-    d.collection(path).onSnapshot(snap=>{clearTimeout(to);onRemote(snap)},err=>{clearTimeout(to);db=null;setSync('Saved in this browser only (couldn\'t reach your account)')});
-  }).catch(()=>{clearTimeout(to);setSync('Saved in this browser only')});
+    if(!d||!u){clearTimeout(to);setSync('Saved on this device');return}
+    const id=await u.id();if(!id){clearTimeout(to);setSync('Saved on this device');return}
+    col='data/users/'+id;db=d;
+    d.collection(col).onSnapshot(snap=>{clearTimeout(to);onRemote(snap)},err=>{clearTimeout(to);db=null;setSync('Saved on this device (couldn\'t reach your account)')});
+  }).catch(()=>{clearTimeout(to);setSync('Saved on this device')});
 }
+
+/* ---------- install as an app (GitHub Pages) ---------- */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').hidden=false});
+addEventListener('appinstalled',()=>{deferred=null;$('#install').hidden=true});
+$('#install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#install').hidden=true});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
 function start(d){
-  const ls=readLS();
-  state.campaigns=(d&&d.campaigns)||ls||{};
-  let c0=(d&&d.cur)||'';try{c0=c0||localStorage.getItem(LSC)||''}catch(e){}
-  state.cur=state.campaigns[c0]?c0:(Object.keys(state.campaigns)[0]||null);
-  renderList();renderWork();connect();
+  const src=(d&&d.campaigns)||readLS()||{};
+  state.campaigns={};for(const [k,v] of Object.entries(src))if(v&&typeof v==='object')state.campaigns[k]=fix(v);
+  let c0=(d&&d.cur)||'',g=d&&d.goal;try{c0=c0||localStorage.getItem(LSC)||'';g=g||Number(localStorage.getItem(LSG))}catch(e){}
+  state.goal=g>0?g:100;
+  state.cur=state.campaigns[c0]?c0:null;
+  route();connect();
 }
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({campaigns:state.campaigns,cur:state.cur}));
+if(hot&&hot.snapshot)hot.snapshot(()=>({campaigns:state.campaigns,cur:state.cur,goal:state.goal}));
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 }
 </script>
